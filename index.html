@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>منصة تسيير الموارد البشرية</title>
+<meta name="claude:search" content="منصة عربية لتسيير الموارد البشرية: إضافة الموظفين، تسجيل الحضور والغياب اليومي، وحساب الأجور الشهرية مع الاقتطاعات والضمان الاجتماعي. تظهر بلوحة نظيفة بألوان زرقاء مخضرّة، وتشبه برامج الموارد البشرية الصغيرة (HRMS).">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&family=Aref+Ruqaa:wght@700&display=swap">
+<style>
+:root{--bg:#F4F7F8;--surface:#fff;--ink:#17324D;--muted:#566b7c;--line:#d9e3e8;--brand:#17324D;--brand-ink:#fff;--accent:#2A9D8F;--gold:#D6A84F;--ok:#1d7a46;--okbg:#dff3e6;--bad:#b3322e;--badbg:#fbe3e1;--late:#946200;--latebg:#fbefcf;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1a24;--surface:#15273a;--ink:#e8f0f4;--muted:#9bb0bd;--line:#26405a;--brand:#1c4468;--brand-ink:#fff;--accent:#4cc3b4;--gold:#e0b560;--ok:#6fd39a;--okbg:#17382a;--bad:#ff8f89;--badbg:#401d1c;--late:#f0c35a;--latebg:#3a2f12}}
+:root[data-theme="dark"]{--bg:#0e1a24;--surface:#15273a;--ink:#e8f0f4;--muted:#9bb0bd;--line:#26405a;--brand:#1c4468;--brand-ink:#fff;--accent:#4cc3b4;--gold:#e0b560;--ok:#6fd39a;--okbg:#17382a;--bad:#ff8f89;--badbg:#401d1c;--late:#f0c35a;--latebg:#3a2f12}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Cairo,Tahoma,"Segoe UI",sans-serif;line-height:1.7}
+header{background:var(--brand);color:var(--brand-ink);padding:18px 16px 0}
+header h1{margin:0;font-size:1.5rem;font-weight:800}
+header p{margin:0 0 12px;opacity:.85;font-size:.9rem}
+nav{display:flex;gap:4px;overflow-x:auto}
+nav button{flex:none;border:0;background:transparent;color:var(--brand-ink);font:inherit;font-weight:600;padding:8px 16px;border-radius:10px 10px 0 0;cursor:pointer;opacity:.75}
+nav button[aria-selected="true"]{background:var(--bg);color:var(--ink);opacity:1}
+nav button:focus-visible,.btn:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #f0b429;outline-offset:2px}
+main{max-width:980px;margin:0 auto;padding:16px}
+section[hidden]{display:none}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:16px}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:12px 14px}
+.stat b{display:block;font-size:1.7rem;line-height:1.3}
+.stat span{color:var(--muted);font-size:.85rem}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:14px;margin-bottom:16px}
+.panel h2{margin:0 0 10px;font-size:1.1rem}
+form.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;align-items:end}
+label{display:block;font-size:.85rem;color:var(--muted)}
+input,select{width:100%;font:inherit;padding:7px 10px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink)}
+.btn{font:inherit;font-weight:600;border:0;border-radius:6px;padding:8px 16px;background:var(--brand);color:var(--brand-ink);cursor:pointer}
+.btn.ghost{background:transparent;color:var(--bad);padding:4px 8px}
+.wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:560px}
+th,td{text-align:right;padding:8px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+th{color:var(--muted);font-weight:600;font-size:.85rem}
+td.num,th.num{text-align:left;font-variant-numeric:tabular-nums}
+tfoot td{font-weight:800;border-bottom:0}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.seg button{font:inherit;border:0;background:var(--bg);color:var(--muted);padding:3px 12px;cursor:pointer}
+.seg button+button{border-right:1px solid var(--line)}
+.seg button.p[aria-pressed="true"]{background:var(--okbg);color:var(--ok);font-weight:800}
+.seg button.l[aria-pressed="true"]{background:var(--latebg);color:var(--late);font-weight:800}
+.seg button.a[aria-pressed="true"]{background:var(--badbg);color:var(--bad);font-weight:800}
+.toolbar{display:flex;gap:12px;flex-wrap:wrap;align-items:end;margin-bottom:10px}
+.toolbar>div{min-width:170px}
+.empty{color:var(--muted);padding:16px 0;text-align:center}
+.note{color:var(--muted);font-size:.85rem;margin:8px 0 0}
+#welcome{position:fixed;inset:0;overflow:auto;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:calc(24px + env(safe-area-inset-top,0px)) 20px calc(24px + env(safe-area-inset-bottom,0px));background:radial-gradient(circle at 50% 0,#6b1f38 0,#3f0f22 55%,#2a0a17 100%);color:#fbeedd;text-align:center}
+#welcome[hidden]{display:none}
+.logo{width:96px;height:96px;border-radius:22px;background:#fff;display:grid;place-items:center;box-shadow:0 8px 28px rgba(0,0,0,.35)}
+#welcome .uni{margin:10px 0 0;font-size:1.1rem;color:#e9d3c4}
+#welcome h1{margin:0;font-family:"Aref Ruqaa",Cairo,serif;font-size:3.4rem;line-height:1.4;color:#fbe9c9}
+#welcome .sub{margin:0 0 18px;font-size:1.1rem;color:#e9d3c4}
+.idcard{width:100%;max-width:420px;background:#1f0b13;border-radius:24px;padding:6px 22px;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.idcard div{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 0;border-bottom:1px solid #4a2634}
+.idcard div:last-child{border-bottom:0}
+.idcard span{color:#b9a0a8;font-size:.95rem}
+.idcard b{font-size:1.15rem;color:#fbeedd}
+.enter{margin-top:22px;font:inherit;font-weight:800;font-size:1.1rem;border:0;border-radius:14px;padding:12px 44px;background:#d9b45a;color:#2a0a17;cursor:pointer}
+.enter:focus-visible{outline:3px solid #fff;outline-offset:3px}
+header{background:linear-gradient(135deg,var(--brand),#1f4a6e);border-bottom:3px solid var(--gold)}
+nav button[aria-selected="true"]{box-shadow:inset 0 3px 0 var(--accent)}
+.stat,.panel{border-radius:12px;box-shadow:0 1px 3px rgba(23,50,77,.08)}
+.stat{border-top:3px solid var(--accent)}
+.btn{border-radius:8px}.btn:hover{filter:brightness(1.15)}
+.btn.alt{background:transparent;color:var(--ink);border:1px solid var(--line)}.btn.sm{padding:2px 12px}
+.acts{display:flex;gap:8px;flex-wrap:wrap}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+.br{display:grid;grid-template-columns:minmax(90px,150px) 1fr auto;gap:10px;align-items:center;margin:8px 0;font-size:.9rem}
+.br i{display:block;height:12px;border-radius:6px;background:var(--accent)}
+.demo{background:var(--latebg);color:var(--late);border-radius:8px;padding:8px 12px;margin:0 0 14px;font-size:.9rem}
+td input[type=number]{width:96px}
+.po{display:none}.foot{text-align:center;color:var(--muted);font-size:.8rem;padding:8px 16px 24px}
+.calc{margin-top:12px}.calc summary{cursor:pointer;font-weight:600}.calc ol{margin:6px 0;padding-inline-start:22px}
+#toast.err{background:var(--bad);color:#fff}
+#welcome{background:radial-gradient(circle at 50% 0,#2a5a80 0,#17324D 55%,#0f2234 100%)}
+#welcome h1{color:#fff}#welcome h1::after{content:"";display:block;width:64px;height:3px;background:#D6A84F;margin:0 auto}
+#welcome .uni,#welcome .sub{color:#cfe0ea}
+.idcard{background:#fff}.idcard div{border-color:#e3eaee}.idcard span{color:#566b7c}.idcard b{color:#17324D}
+.enter{background:#2A9D8F;color:#fff;font-size:1.2rem}
+@media screen and (max-width:640px){header h1{font-size:1.25rem}main{padding:10px}.stats{grid-template-columns:1fr 1fr}.stat b{font-size:1.25rem}
+.wrap table{min-width:0}.wrap thead{display:none}.wrap tr{display:block;border:1px solid var(--line);border-radius:10px;margin:10px 0;padding:6px 12px;background:var(--bg)}
+.wrap td{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px 12px;padding:5px 0;border:0;white-space:normal;text-align:right}
+.wrap td::before{content:attr(data-l);color:var(--muted);font-size:.85rem;flex:none}.wrap td[data-l=""]::before{content:none}.wrap td:empty{display:none}
+.wrap td.num{text-align:right}.wrap td:first-child{font-weight:800;border-bottom:1px solid var(--line);padding-bottom:6px;margin-bottom:2px}.wrap td:first-child::before{content:none}
+.wrap tfoot tr{background:var(--surface);border-color:var(--accent)}}
+@media print{nav,.noprint,.btn,.toolbar,#toast{display:none!important}header{background:none;color:#000;border:0}body{background:#fff}main{padding:0}.panel,.stat{break-inside:avoid;box-shadow:none}.np{display:none}.po{display:block}}
+.tag{display:inline-block;padding:0 10px;border-radius:12px;font-size:.8rem;font-weight:600}.tag.w{background:var(--latebg);color:var(--late)}.tag.ok{background:var(--okbg);color:var(--ok)}.tag.no{background:var(--badbg);color:var(--bad)}
+#toast{position:fixed;inset:auto 0 calc(16px + env(safe-area-inset-bottom,0px));margin:auto;width:max-content;max-width:90%;background:var(--ink);color:var(--bg);padding:8px 18px;border-radius:6px;opacity:0;pointer-events:none;transition:opacity .2s}
+#toast.on{opacity:1}
+@media (prefers-reduced-motion:reduce){#toast{transition:none}}
+</style>
+</head>
+<body>
+<div id="welcome">
+  <div class="logo"><svg viewBox="0 0 100 100" width="78" height="78" role="img" aria-label="شعار الجامعة"><text x="50" y="14" font-size="10" text-anchor="middle" fill="#b98a1a" font-family="Cairo,sans-serif">1985</text><rect x="38" y="20" width="24" height="46" fill="#b98a1a"/><rect x="43" y="27" width="5" height="14" fill="#fff"/><rect x="52" y="27" width="5" height="14" fill="#fff"/><rect x="43" y="48" width="5" height="14" fill="#fff"/><rect x="52" y="48" width="5" height="14" fill="#fff"/><path d="M12 76Q32 64 50 72Q68 64 88 76L88 83Q68 75 50 81Q32 75 12 83Z" fill="#b98a1a"/></svg></div>
+  <p class="uni">جامعة محمد بوضياف - المسيلة</p>
+  <h1>مشروعي</h1>
+  <p class="sub">منصة تسيير الموارد البشرية</p>
+  <div class="idcard">
+    <div><span>الاسم</span><b>سندس</b></div>
+    <div><span>اللقب</span><b>تواتي</b></div>
+    <div><span>الفوج</span><b>4</b></div>
+    <div><span>الجامعة</span><b>محمد بوضياف – المسيلة</b></div>
+  </div>
+  <button class="enter" id="go">دخول المنصة</button>
+  <p class="sub" style="font-size:.85rem;margin:14px 0 0">البيانات المعروضة تجريبية لأغراض أكاديمية</p>
+</div>
+<div id="app" hidden>
+<header>
+  <h1>منصة تسيير الموارد البشرية</h1>
+  <p>الموظفون، الحضور والغياب، وكشف الأجور في مكان واحد · إعداد: سندس تواتي</p>
+  <nav role="tablist" id="tabs"></nav>
+</header>
+<main>
+  <section id="dash"></section>
+  <section id="emps" hidden></section>
+  <section id="att" hidden></section>
+  <section id="lv" hidden></section>
+  <section id="pay" hidden></section>
+  <section id="rpt" hidden></section>
+</main>
+<footer class="foot">البيانات المعروضة تجريبية لأغراض أكاديمية</footer>
+</div>
+<div id="toast" role="status"></div>
+<script>
+const TABS=[["dash","لوحة القيادة"],["emps","الموظفون"],["att","الحضور والغياب"],["lv","الإجازات والعطل"],["pay","الأجور"],["rpt","التقارير"]];
+const $=s=>document.querySelector(s);
+const iso=d=>d.toISOString().slice(0,10),today=()=>iso(new Date()),P=n=>iso(new Date(Date.now()+n*864e5));
+const fmt=n=>Math.round(n).toLocaleString("ar-DZ")+" دج";
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const wk=d=>[5,6].includes(new Date(d).getUTCDay());
+const ARD=["الأحد","الاثنين","الثلاثاء","الأربعاء","الخميس","الجمعة","السبت"];
+const LV=["سنوية","مرضية","أمومة","بدون أجر"],TAG={w:"قيد الدراسة",ok:"مقبولة",no:"مرفوضة"};
+const code=id=>"EMP-"+String(id).padStart(3,"0");
+const D=["الإدارة والموارد البشرية","المالية والمحاسبة","التجارة والتسويق","اللوجستيك والمخزون","الإعلام الآلي"];
+function seed(){
+ const R=[["أمينة بن علي","محاسبة رئيسية",1,"2019-03-04",72000],["نور الهدى حمداني","محللة مالية",1,"2021-09-12",68000],["هدى عمراني","مساعدة محاسب",1,"2023-02-01",46000],["رضا بلقاسم","مدير تجاري",2,"2017-06-18",95000],["يوسف مراد","مسؤول مبيعات",2,"2020-01-06",52000],["مريم تواتي","مكلفة بالتسويق",2,"2022-10-03",50000],["كريم بوزيد","مسؤول المشتريات",3,"2018-11-25",56000],["ياسين قاسمي","أمين مخزن",3,"2021-04-14",42000],["عبد الرحمان سعدي","سائق",3,"2022-07-10",38000],["سارة خليفي","مكلفة بالموارد البشرية",0,"2020-09-01",58000],["إيمان شريف","سكرتيرة إدارية",0,"2023-05-21",44000],["بلال زروقي","تقني إعلام آلي",4,"2022-01-17",60000]];
+ const E=R.map((r,i)=>({id:i+1,code:code(i+1),name:r[0],job:r[1],dept:D[r[2]],hire:r[3],salary:r[4]}));
+ const att={};let n=0;
+ for(let i=0;i<30;i++){const k=P(-i);if(wk(k))continue;n++;const m={};
+  E.forEach(e=>{if(e.id===11&&k>=P(-5)&&k<=P(-3))return;const r=(e.id*7+n*13)%20;m[e.id]=r===0?"a":r<3?"l":"p"});att[k]=m}
+ return{emps:E,att,demo:true,bonus:{},ded:{},
+  leaves:[{id:1,emp:5,type:"سنوية",from:P(2),to:P(9),st:"w"},{id:2,emp:11,type:"مرضية",from:P(-5),to:P(-3),st:"ok"},{id:3,emp:6,type:"بدون أجر",from:P(11),to:P(14),st:"w"}],
+  hol:[{id:1,date:"2027-01-01",rec:1,name:"رأس السنة الميلادية"},{id:2,date:"2027-01-12",rec:1,name:"رأس السنة الأمازيغية (يناير)"}]};
+}
+let S=null;try{S=JSON.parse(localStorage.getItem("hr-v3"))}catch(e){}
+if(!S||!S.emps)S=seed();
+S.hol.forEach(x=>{if(x.id<3)x.rec=1});if(S.demo===undefined)S.demo=true;
+const save=()=>{try{localStorage.setItem("hr-v3",JSON.stringify(S))}catch(e){}};
+const toast=(t,err)=>{const e=$("#toast");e.textContent=(err?"⚠ ":"✓ ")+t;e.className="on"+(err?" err":"");clearTimeout(toast.t);toast.t=setTimeout(()=>{e.className=""},2400)};
+const sure=t=>{if(t.dataset.sure)return 1;t.dataset.sure=1;t.textContent="تأكيد؟";return 0};
+const bar=(l,v,max,t)=>`<div class="br"><span>${esc(l)}</span><i style="width:${max?Math.max(v/max*100,2):2}%"></i><b>${t}</b></div>`;
+const lvOn=(id,d)=>S.leaves.find(l=>l.emp==id&&l.st==="ok"&&l.from<=d&&d<=l.to);
+const hol=d=>S.hol.find(h=>h.date===d||(h.rec&&h.date.slice(5)===d.slice(5)));
+const nm=id=>(S.emps.find(e=>e.id==id)||{name:"موظف محذوف"}).name;
+const dd=l=>Math.round((new Date(l.to)-new Date(l.from))/864e5)+1;
+function stat(e,m){let a=0,l=0,u=0;
+ for(const [d,x] of Object.entries(S.att))if(d.startsWith(m)){if(x[e.id]==="a")a++;if(x[e.id]==="l")l++}
+ S.leaves.forEach(v=>{if(v.emp==e.id&&v.st==="ok"&&v.type==="بدون أجر")for(let t=new Date(v.from);iso(t)<=v.to;t=new Date(+t+864e5)){const d=iso(t);if(d.startsWith(m)&&!wk(d)&&!hol(d)&&(S.att[d]||{})[e.id]!=="a")u++}});
+ const day=e.salary/26,ded=day*(a+u)+day*.25*l,b=+((S.bonus[m]||{})[e.id]||0),o=+((S.ded[m]||{})[e.id]||0),gross=e.salary-ded+b,ss=gross*.09;
+ return{e,a,l,u,ded,b,o,ss,gross,net:gross-ss-o}}
+function rate(m){let p=0,t=0;Object.entries(S.att).forEach(([d,x])=>{if(d.startsWith(m))S.emps.forEach(e=>{if(x[e.id]){t++;if(x[e.id]!=="a")p++}})});return t?p/t*100:0}
+
+function dash(){
+ const m=today().slice(0,7),R=S.emps.map(e=>stat(e,m)),last=Object.keys(S.att).sort().pop(),d=S.att[last]||{};
+ const c=v=>S.emps.filter(e=>d[e.id]===v).length,dep={};
+ S.emps.forEach(e=>dep[e.dept]=(dep[e.dept]||0)+1);
+ const mx=Math.max(1,...Object.values(dep)),sum=Object.values(dep).reduce((a,b)=>a+b,0),days=Object.keys(S.att).sort().slice(-7);
+ $("#dash").innerHTML=`<p class="note" style="margin:0 0 12px">اليوم: ${new Date().toLocaleDateString("ar-DZ",{weekday:"long",year:"numeric",month:"long",day:"numeric"})}</p>
+ <div class="stats">
+ <div class="stat"><b>${S.emps.length}</b><span>عدد الموظفين</span></div>
+ <div class="stat"><b>${fmt(S.emps.reduce((a,e)=>a+e.salary,0))}</b><span>كتلة الأجور الأساسية</span></div>
+ <div class="stat"><b>${fmt(R.reduce((a,r)=>a+r.net,0))}</b><span>صافي أجور هذا الشهر</span></div>
+ <div class="stat"><b>${rate(m).toFixed(1)}%</b><span>نسبة الحضور هذا الشهر</span></div>
+ <div class="stat"><b>${c("p")}</b><span>حاضرون (${last||"—"})</span></div>
+ <div class="stat"><b>${c("l")}</b><span>متأخرون</span></div>
+ <div class="stat"><b>${c("a")}</b><span>غائبون</span></div>
+ <div class="stat"><b>${S.leaves.filter(l=>l.st==="w").length}</b><span>طلبات إجازة معلّقة</span></div></div>
+ <div class="two"><div class="panel"><h2>الموظفون حسب القسم</h2>${Object.entries(dep).map(([k,v])=>bar(k,v,mx,v)).join("")||'<p class="empty">لا يوجد موظفون.</p>'}
+ <p class="note">المجموع الموزّع على الأقسام: ${sum} من ${S.emps.length} موظفا${sum===S.emps.length?" ✓":""}</p></div>
+ <div class="panel"><h2>الحضور خلال آخر الأيام</h2>${days.map(k=>{const x=S.att[k],p=S.emps.filter(e=>x[e.id]&&x[e.id]!=="a").length;return bar(k.slice(5),p,S.emps.length,p+"/"+S.emps.length)}).join("")||'<p class="empty">لا توجد بيانات حضور.</p>'}</div></div>`}
+
+let eid=null,q="";
+function emps(){
+ const E=S.emps.find(e=>e.id===eid)||{},nid=Math.max(0,...S.emps.map(e=>e.id))+1;
+ const L=S.emps.filter(e=>[e.code,e.name,e.job,e.dept].join(" ").includes(q)),dp=[...new Set(S.emps.map(e=>e.dept))];
+ $("#emps").innerHTML=`<div class="panel noprint"><h2>${E.id?"تعديل بيانات الموظف":"إضافة موظف"}</h2><form class="grid" id="f">
+ <div><label>الرقم التعريفي<input value="${E.code||code(nid)}" readonly></label></div>
+ <div><label>الاسم الكامل<input name="name" required value="${esc(E.name||"")}"></label></div>
+ <div><label>الوظيفة<input name="job" required value="${esc(E.job||"")}"></label></div>
+ <div><label>القسم<input name="dept" required list="dl" value="${esc(E.dept||"")}"></label><datalist id="dl">${dp.map(x=>`<option value="${esc(x)}">`).join("")}</datalist></div>
+ <div><label>تاريخ التوظيف<input type="date" name="hire" required value="${E.hire||today()}"></label></div>
+ <div><label>الأجر الأساسي (دج)<input name="salary" type="number" min="1" required value="${E.salary||""}"></label></div>
+ <div class="acts"><button class="btn">${E.id?"حفظ التعديل":"إضافة الموظف"}</button>${E.id?'<button type="button" class="btn alt" data-cancel="1">إلغاء</button>':""}</div></form></div>
+ <div class="panel"><h2>قائمة الموظفين (${L.length} من ${S.emps.length})</h2><p class="po">تاريخ الإصدار: ${today()} — كتلة الأجور الأساسية: ${fmt(S.emps.reduce((a,e)=>a+e.salary,0))}</p><p class="note noprint">للطباعة أو الحفظ PDF: Export ← PDF من أعلى صفحة المنصة.</p>
+ <div class="toolbar"><div><label>بحث بالاسم أو الرقم أو الوظيفة أو القسم<input id="q" value="${esc(q)}"></label></div></div><div class="wrap">
+ ${L.length?`<table><thead><tr><th>الاسم</th><th>الرقم</th><th>الوظيفة</th><th>القسم</th><th>التوظيف</th><th class="num">الأجر</th><th class="np"></th></tr></thead><tbody>${L.map(e=>`<tr><td>${esc(e.name)}</td><td>${e.code}</td><td>${esc(e.job)}</td><td>${esc(e.dept)}</td><td>${e.hire}</td><td class="num">${fmt(e.salary)}</td><td class="np"><button class="btn alt sm" data-ed="${e.id}">تعديل</button> <button class="btn ghost" data-del="${e.id}">حذف</button></td></tr>`).join("")}</tbody></table>`:'<p class="empty">لا توجد نتائج مطابقة.</p>'}</div></div>`;
+ $("#q").oninput=e=>{q=e.target.value;emps();const i=$("#q");i.focus();i.setSelectionRange(q.length,q.length)};
+ $("#f").onsubmit=ev=>{ev.preventDefault();const f=Object.fromEntries(new FormData(ev.target));f.name=f.name.trim();f.salary=+f.salary;
+  if(f.name.length<3)return toast("الاسم قصير جدا",1);
+  if(!(f.salary>0))return toast("الأجر الأساسي غير صالح",1);
+  if(f.hire>today())return toast("تاريخ التوظيف في المستقبل",1);
+  if(S.emps.some(e=>e.name===f.name&&e.id!==eid))return toast("هذا الموظف مسجّل مسبقا",1);
+  const v={name:f.name,job:f.job.trim(),dept:f.dept.trim(),hire:f.hire,salary:f.salary},edit=!!E.id;
+  if(edit)Object.assign(E,v);else S.emps.push({id:nid,code:code(nid),...v});
+  eid=null;save();toast(edit?"تم تعديل بيانات الموظف":"تمت إضافة الموظف");emps()};
+ $("#emps").onclick=ev=>{const t=ev.target,d=t.dataset;
+  if(d.ed){eid=+d.ed;emps();scrollTo(0,0)}
+  else if(d.cancel){eid=null;emps()}
+  else if(d.del){if(!sure(t))return;const id=+d.del;S.emps=S.emps.filter(e=>e.id!==id);S.leaves=S.leaves.filter(l=>l.emp!==id);save();toast("تم حذف الموظف");emps()}}}
+
+let ad=today();
+function att(){
+ const d=S.att[ad]||{},h=hol(ad),off=wk(ad),cnt=v=>S.emps.filter(e=>d[e.id]===v).length,free=off||h;
+ $("#att").innerHTML=`<div class="panel"><div class="toolbar"><div><label>التاريخ<input type="date" id="ad" value="${ad}"></label></div>${free?"":'<button class="btn" id="allp">تسجيل الجميع حاضرين</button>'}</div>
+ <p class="note">${ARD[new Date(ad).getUTCDay()]} — ${off?"عطلة نهاية الأسبوع (الجمعة والسبت)":h?"عطلة رسمية: "+esc(h.name):`حاضر ${cnt("p")} · متأخر ${cnt("l")} · غائب ${cnt("a")} · غير مسجّل ${S.emps.filter(e=>!d[e.id]&&!lvOn(e.id,ad)).length}`}</p>
+ ${free?"":`<div class="wrap"><table><thead><tr><th>الموظف</th><th>الحالة</th></tr></thead><tbody>${S.emps.map(e=>`<tr><td>${esc(e.name)}</td><td>${lvOn(e.id,ad)?'<span class="tag ok">في إجازة معتمدة</span>':`<div class="seg" data-id="${e.id}">
+  <button class="p" data-v="p" aria-pressed="${d[e.id]==="p"}">حاضر</button><button class="l" data-v="l" aria-pressed="${d[e.id]==="l"}">متأخر</button><button class="a" data-v="a" aria-pressed="${d[e.id]==="a"}">غائب</button></div>`}</td></tr>`).join("")}</tbody></table></div>`}</div>`;
+ $("#ad").onchange=e=>{ad=e.target.value||today();att()};
+ const a=$("#allp");if(a)a.onclick=()=>{S.demo=false;const m=S.att[ad]=S.att[ad]||{};S.emps.forEach(e=>{if(!lvOn(e.id,ad))m[e.id]="p"});save();toast("تم تسجيل حضور الجميع");att()};
+ $("#att").onclick=ev=>{const v=ev.target.dataset.v;if(!v)return;S.demo=false;(S.att[ad]=S.att[ad]||{})[ev.target.parentElement.dataset.id]=v;save();toast("تم تسجيل الحالة");att()}}
+
+function lv(){
+ const hs=[...S.hol].sort((a,b)=>a.date<b.date?-1:1);
+ $("#lv").innerHTML=`<div class="panel"><h2>طلب إجازة جديد</h2><form class="grid" id="lf">
+ <div><label>الموظف<select name="emp" required>${S.emps.map(e=>`<option value="${e.id}">${esc(e.name)}</option>`).join("")}</select></label></div>
+ <div><label>نوع الإجازة<select name="type">${LV.map(x=>`<option>${x}</option>`).join("")}</select></label></div>
+ <div><label>من<input type="date" name="from" required value="${today()}"></label></div>
+ <div><label>إلى<input type="date" name="to" required value="${today()}"></label></div>
+ <div class="acts"><button class="btn">تسجيل الطلب</button></div></form></div>
+ <div class="panel"><h2>سجل الإجازات</h2><div class="wrap">${S.leaves.length?`<table><thead><tr><th>الموظف</th><th>النوع</th><th>من</th><th>إلى</th><th class="num">المدة</th><th>الحالة</th><th></th></tr></thead><tbody>${S.leaves.map(l=>`<tr><td>${esc(nm(l.emp))}</td><td>${l.type}</td><td>${l.from}</td><td>${l.to}</td><td class="num">${dd(l)} يوم</td><td><span class="tag ${l.st}">${TAG[l.st]}</span></td><td>${l.st==="w"?`<button class="btn sm" data-lv="${l.id}" data-st="ok">قبول</button> <button class="btn alt sm" data-lv="${l.id}" data-st="no">رفض</button> `:""}<button class="btn ghost" data-dl="${l.id}">حذف</button></td></tr>`).join("")}</tbody></table>`:'<p class="empty">لا توجد طلبات إجازة.</p>'}</div>
+ <p class="note">الإجازة «بدون أجر» المقبولة تُقتطع من الأجر بيوم عمل عن كل يوم.</p></div>
+ <div class="panel"><h2>العطل الرسمية</h2><form class="grid" id="hf"><div><label>التاريخ<input type="date" name="date" required></label></div><div><label>المناسبة<input name="name" required></label></div><div class="acts"><button class="btn">إضافة عطلة</button></div></form>
+ <div class="wrap"><table><thead><tr><th>المناسبة</th><th>التاريخ</th><th></th></tr></thead><tbody>${hs.map(h=>`<tr><td>${esc(h.name)}</td><td>${h.rec?h.date.slice(5)+" (كل سنة)":h.date}</td><td><button class="btn ghost" data-hd="${h.id}">حذف</button></td></tr>`).join("")}</tbody></table></div></div>`;
+ $("#lf").onsubmit=ev=>{ev.preventDefault();const f=Object.fromEntries(new FormData(ev.target));
+  if(!f.emp)return toast("اختاري موظفا أولا",1);
+  if(f.to<f.from)return toast("تاريخ النهاية قبل البداية",1);
+  if(S.leaves.some(l=>l.emp==f.emp&&l.st!=="no"&&f.from<=l.to&&f.to>=l.from))return toast("توجد إجازة متداخلة لهذا الموظف",1);
+  S.leaves.unshift({id:Date.now(),emp:+f.emp,type:f.type,from:f.from,to:f.to,st:"w"});save();toast("تم تسجيل الطلب");lv()};
+ $("#hf").onsubmit=ev=>{ev.preventDefault();const f=Object.fromEntries(new FormData(ev.target));
+  if(hol(f.date))return toast("هذه العطلة مسجّلة مسبقا",1);
+  S.hol.push({id:Date.now(),date:f.date,name:f.name.trim()});save();toast("تمت إضافة العطلة");lv()};
+ $("#lv").onclick=ev=>{const t=ev.target,d=t.dataset;
+  if(d.lv){S.leaves.find(l=>l.id==d.lv).st=d.st;save();toast(d.st==="ok"?"تم قبول الإجازة":"تم رفض الإجازة");lv()}
+  else if(d.dl){if(!sure(t))return;S.leaves=S.leaves.filter(l=>l.id!=d.dl);save();toast("تم حذف الطلب");lv()}
+  else if(d.hd){if(!sure(t))return;S.hol=S.hol.filter(h=>h.id!=d.hd);save();toast("تم حذف العطلة");lv()}}}
+
+function calcNote(R){const r=R[0];if(!r)return"";const f=n=>Math.round(n).toLocaleString("ar-DZ");
+ return`<details class="calc" open><summary>طريقة حساب الصافي والاقتطاعات</summary><ol>
+ <li>أجر اليوم = الأجر الأساسي ÷ 26.</li>
+ <li>اقتطاع الغياب = أجر اليوم × (أيام الغياب + أيام الإجازة بدون أجر).</li>
+ <li>اقتطاع التأخر = أجر اليوم × 0.25 × عدد مرات التأخر.</li>
+ <li>الأجر الإجمالي = الأساسي − اقتطاع الغياب والتأخر + المنحة.</li>
+ <li>الضمان الاجتماعي = 9% من الأجر الإجمالي.</li>
+ <li>الصافي = الإجمالي − الضمان − الاقتطاعات الأخرى (كالسلفة).</li></ol>
+ <p class="note">مثال من البيانات الحالية (${esc(r.e.name)}): ${f(r.e.salary)} − ${f(r.ded)} + ${f(r.b)} = ${f(r.gross)}؛ الضمان ${f(r.ss)}؛ اقتطاع آخر ${f(r.o)}؛ الصافي ${f(r.net)} دج.</p></details>`}
+let pm=today().slice(0,7);
+function pay(){
+ const R=S.emps.map(e=>stat(e,pm)),T=k=>R.reduce((s,r)=>s+r[k],0);
+ $("#pay").innerHTML=`<div class="panel"><div class="toolbar"><div><label>الشهر<input type="month" id="pm" value="${pm}"></label></div></div><div class="wrap">${R.length?`<table><thead><tr><th>الموظف</th><th class="num">الأساسي</th><th class="num">غياب / تأخر</th><th class="num">اقتطاع الغياب</th><th class="num">منحة</th><th class="num">اقتطاع آخر</th><th class="num">الضمان 9%</th><th class="num">الصافي</th></tr></thead><tbody>${R.map(r=>`<tr><td>${esc(r.e.name)}</td><td class="num">${fmt(r.e.salary)}</td><td class="num">${r.a+r.u} / ${r.l}</td><td class="num">${fmt(r.ded)}</td><td class="num"><input type="number" min="0" data-k="bonus" data-id="${r.e.id}" value="${r.b||""}" placeholder="0"></td><td class="num"><input type="number" min="0" data-k="ded" data-id="${r.e.id}" value="${r.o||""}" placeholder="0"></td><td class="num">${fmt(r.ss)}</td><td class="num"><b>${fmt(r.net)}</b></td></tr>`).join("")}</tbody><tfoot><tr><td>المجموع</td><td class="num">${fmt(S.emps.reduce((s,e)=>s+e.salary,0))}</td><td></td><td class="num">${fmt(T("ded"))}</td><td class="num">${fmt(T("b"))}</td><td class="num">${fmt(T("o"))}</td><td class="num">${fmt(T("ss"))}</td><td class="num">${fmt(T("net"))}</td></tr></tfoot></table>`:'<p class="empty">لا يوجد موظفون.</p>'}</div>
+ ${calcNote(R)}</div>`;
+ $("#pm").onchange=e=>{pm=e.target.value||today().slice(0,7);pay()};
+ $("#pay").onchange=ev=>{const d=ev.target.dataset;if(!d.k)return;const v=Math.max(0,+ev.target.value||0);
+  const emp=S.emps.find(e=>e.id==d.id);if(d.k==="ded"&&emp&&v>stat(emp,pm).gross*.91){toast("الاقتطاع أكبر من الأجر المستحق",1);return pay()}
+  ((S[d.k][pm]=S[d.k][pm]||{}))[d.id]=v;save();toast("تم تحديث الأجر");pay()}}
+
+function am(e,m){let p=0,l=0,a=0,v=0;for(const[d,x] of Object.entries(S.att))if(d.startsWith(m)){const s=x[e.id];if(s==="p")p++;else if(s==="l")l++;else if(s==="a")a++}
+ S.leaves.forEach(L=>{if(L.emp==e.id&&L.st==="ok")for(let t=new Date(L.from);iso(t)<=L.to;t=new Date(+t+864e5)){const d=iso(t);if(d.startsWith(m)&&!wk(d)&&!hol(d))v++}});
+ return{e,p,l,a,v,r:p+l+a?(p+l)/(p+l+a)*100:0}}
+let rm=today().slice(0,7);
+function rpt(){
+ const R=S.emps.map(e=>stat(e,rm)),T=k=>R.reduce((s,r)=>s+r[k],0),dep={},days=Object.keys(S.att).filter(k=>k.startsWith(rm)).sort();
+ R.forEach(r=>dep[r.e.dept]=(dep[r.e.dept]||0)+r.net);
+ const mx=Math.max(1,...Object.values(dep));
+ const A=S.emps.map(e=>am(e,rm));
+ $("#rpt").innerHTML=`<div class="panel"><div class="toolbar"><div><label>الشهر<input type="month" id="rm" value="${rm}"></label></div></div>
+ <h2>تقرير شهر ${rm} — منصة تسيير الموارد البشرية</h2>
+ <div class="stats"><div class="stat"><b>${S.emps.length}</b><span>الموظفون</span></div><div class="stat"><b>${rate(rm).toFixed(1)}%</b><span>نسبة الحضور</span></div>
+ <div class="stat"><b>${T("a")+T("u")}</b><span>أيام الغياب</span></div><div class="stat"><b>${T("l")}</b><span>مرات التأخر</span></div>
+ <div class="stat"><b>${S.leaves.filter(l=>l.st==="ok"&&l.from.slice(0,7)<=rm&&l.to.slice(0,7)>=rm).length}</b><span>إجازات مقبولة</span></div>
+ <div class="stat"><b>${fmt(T("gross"))}</b><span>إجمالي الأجور</span></div><div class="stat"><b>${fmt(T("ss"))}</b><span>الضمان الاجتماعي</span></div><div class="stat"><b>${fmt(T("net"))}</b><span>صافي الأجور</span></div></div>
+ <div class="two"><div><h2>صافي الأجور حسب القسم</h2>${Object.entries(dep).map(([k,v])=>bar(k,v,mx,fmt(v))).join("")||'<p class="empty">لا توجد بيانات.</p>'}</div>
+ <div><h2>الحضور اليومي</h2>${days.map(k=>{const x=S.att[k],p=S.emps.filter(e=>x[e.id]&&x[e.id]!=="a").length;return bar(k.slice(8),p,S.emps.length,p+"/"+S.emps.length)}).join("")||'<p class="empty">لا توجد بيانات حضور لهذا الشهر.</p>'}</div></div>
+ <h2>تقرير الحضور الشهري</h2><div class="wrap"><table><thead><tr><th>الموظف</th><th>القسم</th><th class="num">حضور</th><th class="num">تأخر</th><th class="num">غياب</th><th class="num">إجازة</th><th class="num">نسبة الحضور</th></tr></thead><tbody>${A.map(a=>`<tr><td>${esc(a.e.name)}</td><td>${esc(a.e.dept)}</td><td class="num">${a.p}</td><td class="num">${a.l}</td><td class="num">${a.a}</td><td class="num">${a.v}</td><td class="num">${a.r.toFixed(1)}%</td></tr>`).join("")}</tbody></table></div>
+ <h2>ملخص الأجور</h2><div class="wrap"><table><thead><tr><th>الموظف</th><th>القسم</th><th class="num">غياب</th><th class="num">تأخر</th><th class="num">الصافي</th></tr></thead><tbody>${R.map(r=>`<tr><td>${esc(r.e.name)}</td><td>${esc(r.e.dept)}</td><td class="num">${r.a+r.u}</td><td class="num">${r.l}</td><td class="num">${fmt(r.net)}</td></tr>`).join("")}</tbody></table></div>
+ <p class="note noprint">للطباعة أو الحفظ بصيغة PDF: استعملي خيار Export ← PDF في أعلى صفحة المنصة (زر الطباعة داخل الصفحة غير متاح هنا).</p></div>`;
+ $("#rm").onchange=e=>{rm=e.target.value||today().slice(0,7);rpt()}}
+
+function fillDemo(){if(!S.demo)return;let ch=0;
+ for(let i=0;i<30;i++){const k=P(-i);if(S.att[k]||wk(k)||hol(k))continue;const n=Math.floor(new Date(k)/864e5),m={};
+  S.emps.forEach(e=>{if(lvOn(e.id,k))return;const r=(e.id*7+n*13)%20;m[e.id]=r===0?"a":r<3?"l":"p"});S.att[k]=m;ch=1}
+ if(ch)save()}
+fillDemo();
+const V={dash,emps,att,lv,pay,rpt};
+$("#tabs").innerHTML=TABS.map(([k,t])=>`<button role="tab" data-k="${k}" aria-selected="false">${t}</button>`).join("");
+$("#tabs").onclick=e=>{const k=e.target.dataset.k;if(k)show(k)};
+function show(id){TABS.forEach(([k])=>{$("#"+k).hidden=k!==id});document.querySelectorAll("#tabs button").forEach(b=>b.setAttribute("aria-selected",b.dataset.k===id));V[id]()}
+$("#go").onclick=()=>{$("#welcome").hidden=true;$("#app").hidden=false;window.scrollTo(0,0)};
+function mob(){document.querySelectorAll("table").forEach(t=>{const hd=[...t.querySelectorAll("th")].map(x=>x.textContent);t.querySelectorAll("tbody tr,tfoot tr").forEach(r=>[...r.children].forEach((c,i)=>{c.dataset.l=hd[i]||""}))})}
+if(typeof MutationObserver!=="undefined")new MutationObserver(mob).observe($("main"),{childList:true,subtree:true});
+show("dash");
+</script>
+</body>
+</html>
